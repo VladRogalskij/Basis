@@ -1,0 +1,373 @@
+﻿
+/* --- ГЛОБАЛЬНІ СТИЛІ --- */
+:root {
+    --bg-gradient-start: #4834d4;
+    --bg-gradient-end: #686de0;
+    --card-bg: rgba(255, 255, 255, 0.15);
+    --card-border: rgba(255, 255, 255, 0.2);
+    --text-light: #ffffff;
+    --color-math: #f1c40f;
+    --color-ukr: #e84393;
+    --color-eng: #e17055;
+    --color-geo: #3498db;
+    --color-it: #00cec9;
+    --color-nature: #2ecc71;
+    --color-logic: #6c5ce7;
+    --correct: #2ecc71;
+    --wrong: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-light);
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+    user-select: none;
+}
+
+/* Фон */
+.background-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    animation: float 20s infinite linear;
+}
+
+    .shape:nth-child(1) {
+        width: 200px;
+        height: 200px;
+        top: 10%;
+        left: 10%;
+        animation-duration: 25s;
+    }
+
+    .shape:nth-child(2) {
+        width: 300px;
+        height: 300px;
+        top: 60%;
+        left: 80%;
+        animation-duration: 35s;
+    }
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-50px) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+
+#app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    transition: filter 0.3s;
+}
+/* Клас для розмиття фону при вході */
+.blur-content {
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+/* UI Елементи */
+.glass-card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 25px;
+    padding: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    margin-bottom: 20px;
+}
+
+.glass-button {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: var(--text-light);
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .glass-button:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+    }
+
+    .glass-button:active {
+        transform: translateY(0);
+    }
+
+    .glass-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+/* Input поля (для реєстрації) */
+.glass-input {
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    border: 2px solid var(--card-border);
+    padding: 15px;
+    border-radius: 15px;
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+    .glass-input:focus {
+        background: rgba(0,0,0,0.4);
+        border-color: #ffd700;
+    }
+
+    .glass-input::placeholder {
+        color: rgba(255,255,255,0.5);
+    }
+
+/* Навігація */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hearts-display {
+    font-size: 1.5rem;
+    background: rgba(0,0,0,0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    letter-spacing: 3px;
+}
+
+/* Профіль */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-bar {
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.1);
+}
+
+.avatar-img {
+    width: 120px;
+    height: 120px;
+    background-color: #ffd900;
+    border-radius: 30px;
+    border: 4px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    margin-bottom: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+    .avatar-img.premium {
+        background: linear-gradient(45deg, #ff00cc, #333399);
+        box-shadow: 0 0 20px #ff00cc;
+        border-color: white;
+    }
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    background: rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+}
+
+    .history-item.correct {
+        border-left: 5px solid var(--correct);
+        background: rgba(46, 204, 113, 0.2);
+    }
+
+    .history-item.wrong {
+        border-left: 5px solid var(--wrong);
+        background: rgba(231, 76, 60, 0.2);
+    }
+
+/* Магазин */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.shop-item {
+    text-align: center;
+    cursor: pointer;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+    .shop-item:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-5px);
+    }
+
+/* Квіз */
+.quiz-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.option-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border: none;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #ccc;
+    transition: 0.1s;
+}
+
+    .option-btn:active {
+        transform: translateY(4px);
+        box-shadow: none;
+    }
+
+    .option-btn.correct {
+        background: #2ecc71 !important;
+        color: white !important;
+        box-shadow: 0 4px 0 #27ae60 !important;
+    }
+
+    .option-btn.wrong {
+        background: #e74c3c !important;
+        color: white !important;
+        box-shadow: 0 4px 0 #c0392b !important;
+    }
+
+/* Анімації */
+@keyframes pop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.anim-pop {
+    animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Модальні вікна */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #2c2c54;
+    border: 2px solid #5a46a5;
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 50px rgba(90, 70, 165, 0.5);
+}
+
+/* Екран авторизації */
+#auth-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(44, 44, 84, 0.95);
+    z-index: 5000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    background: #2c2c54;
+    padding: 40px;
+    border-radius: 30px;
+    border: 2px solid rgba(255,255,255,0.2);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 0 100px rgba(108, 92, 231, 0.4);
+}

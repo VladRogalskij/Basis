@@ -1,0 +1,43 @@
+﻿@model Basis.Models.User
+
+<h2>Профіль</h2>
+
+<h3>@Model.Name</h3>
+
+<p>Рівень: @Model.Stats.Level</p>
+<p>Монети: @Model.Stats.Coins</p>
+<p>Життя: @Model.Stats.CurrentHearts / @Model.Stats.MaxHearts</p>
+
+<hr />
+
+@{
+    var totalAnswers = Model.Stats.TotalCorrectAnswers + Model.Stats.TotalWrongAnswers;
+    var percent = totalAnswers > 0
+        ? (Model.Stats.TotalCorrectAnswers * 100) / totalAnswers
+        : 0;
+}
+
+<p>Правильних відповідей: @Model.Stats.TotalCorrectAnswers</p>
+<p>Неправильних відповідей: @Model.Stats.TotalWrongAnswers</p>
+<p>Успішність: @percent %</p>
+
+<hr />
+
+<h4>Історія відповідей</h4>
+
+@if (Model.Results.Any())
+{
+    <ul>
+        @foreach (var result in Model.Results.OrderByDescending(r => r.AnsweredAt).Take(10))
+        {
+            <li>
+                @result.Question.Text —
+                @(result.IsCorrect ? "✔" : "✘")
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>Поки що відповідей немає.</p>
+}

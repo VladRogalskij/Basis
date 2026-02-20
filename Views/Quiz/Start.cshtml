@@ -1,0 +1,24 @@
+﻿@model Basis.Models.Question
+
+@if (Model != null)
+{
+    <h2>@Model.Text</h2>
+
+    <form method="post" asp-action="CheckAnswer">
+        <input type="hidden" name="questionId" value="@Model.Id" />
+
+        @foreach (var answer in Model.Answers)
+        {
+            <div>
+                <input type="radio" name="answerId" value="@answer.Id" required />
+                @answer.Text
+            </div>
+        }
+
+        <button type="submit">Відповісти</button>
+    </form>
+}
+else
+{
+    <p>Питань зараз немає.</p>
+}

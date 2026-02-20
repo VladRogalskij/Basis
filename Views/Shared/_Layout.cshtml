@@ -1,0 +1,45 @@
+﻿
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Базис</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body>
+
+   @*  <!-- ======= ВЕРХНЯЯ ПАНЕЛЬ ======= -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">BASIS</div>
+
+            <div class="nav-links">
+                <a asp-controller="Home" asp-action="Index">Головна</a>
+                <a asp-controller="Shop" asp-action="Index">Магазин</a>
+                <a asp-controller="Profile" asp-action="Index">Профіль</a>
+            </div>
+        </nav>
+    </header> *@
+
+    <!-- ======= ОСНОВНОЙ КОНТЕНТ ======= -->
+    <main>
+        @RenderBody()
+    </main>
+@* 
+    <!-- ======= ПОДВАЛ ======= -->
+    <footer class="footer">
+        <div class="container">
+            &copy; 2026 - Basis
+        </div>
+    </footer> *@
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

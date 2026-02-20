@@ -1,0 +1,14 @@
+﻿@model List<Basis.Models.Category>
+
+<h2>Оберіть категорію</h2>
+
+@foreach (var category in Model)
+{
+    <div>
+        <a asp-controller="Quiz"
+           asp-action="Start"
+           asp-route-categoryId="@category.Id">
+            @category.Title
+        </a>
+    </div>
+}
